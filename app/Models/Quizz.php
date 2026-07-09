@@ -8,11 +8,11 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 class Quizz extends Model
 {
     use HasFactory;
-    protected $fillable=['name'];
+    protected $fillable=['name','course_id'];
 
       public function questions()
     {
-        return $this->hasMany('App\Models\Quesions');
+        return $this->hasMany('App\Models\Quesions','quiz_id');
     }
        public function course()
     {

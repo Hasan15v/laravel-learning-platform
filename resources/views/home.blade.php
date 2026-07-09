@@ -1,12 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<title></title>
-</head>
-<body>
+@extends('layouts.user_layout')
 
-	This is home page
+@section('content')
+	@include('includes.home_picture')
 
-</body>
-</html>
+	@auth
+		@include('includes.mycourses')
+	@endauth
 
+	@include('includes.track_famous_courses')
+@endsection

@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Password;
 use Symfony\Component\String\ByteString;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Socialite\Facades\Socialite;
+use Illuminate\Support\Str;
 
 class LoginController extends Controller
 {
@@ -47,5 +50,35 @@ class LoginController extends Controller
         $request->session()->regenerateToken();
 
         return redirect('/login');
+    }
+
+     public function redirectToProvider($provider)
+    {
+        return Socialite::driver($provider)->redirect();
+    }
+    
+    public function handleProviderCallback($provider)
+    {
+        $user = Socialite::driver($provider)->user();
+        $find_user = User::where('email', $user->getEmail())->first();
+        if($find_user)
+        {
+            Auth::login($find_user);
+            return redirect("/");
+        }
+        else
+        {
+            $new_user = new User;
+            $new_user->username = $user->getName(); 
+            $new_user->email = $user->getEmail(); 
+            $new_user->password = bcrypt(Str::random(24)); 
+
+            if( $new_user->save() )
+            {
+                Auth::login($new_user);
+                return redirect("/");
+            }
+        }
+        return redirect("/");
     }
 }

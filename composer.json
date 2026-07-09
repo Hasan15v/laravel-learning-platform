@@ -9,6 +9,7 @@
         "laravel-frontend-presets/argon": "^2.0",
         "laravel/framework": "^11.0",
         "laravel/sanctum": "^4.1",
+        "laravel/socialite": "^5.28",
         "laravel/tinker": "^2.9",
         "laravel/ui": "^4.6"
     },

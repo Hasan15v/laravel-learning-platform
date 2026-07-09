@@ -17,11 +17,12 @@ class CourseFactory extends Factory
      */
     public function definition(): array
     {
-        return [
-            'title'=>fake()->word,
-            'status'=>fake()->randomElement([0,1]),
-            'link'=>fake()->url,
-            'track_id'=>Track::inRandomOrder()->first()->id,
-        ];
+      return [
+    'title' => fake()->unique()->sentence(3),
+    'status' => fake()->randomElement([0, 1]),
+    'description' => fake()->sentence,
+    'link' => fake()->url,
+    'track_id' => Track::inRandomOrder()->first()->id,
+];
     }
 }

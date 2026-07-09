@@ -41,7 +41,6 @@ class AddUser extends Controller
     {
         $admin=User::findOrFail($id);
         return view('admin.admins.edit',compact('admin'));
-
     }
     public function update(Request $req, $id)
     {

@@ -1,14 +1,12 @@
 <nav class="navbar navbar-vertical fixed-left navbar-expand-md navbar-light bg-white" id="sidenav-main">
-{{ auth()->user()->admin_id }}
-{{ auth()->user()->isAdmin() ? 'admin' : 'not admin' }}  
-<div class="container-fluid">
+    <div class="container-fluid">
         <!-- Toggler -->
         <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#sidenav-collapse-main" aria-controls="sidenav-main" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
         <!-- Brand -->
-        <a class="navbar-brand pt-0" href="{{ route('home') }}">
-            <img src="{{ asset('argon') }}/img/brand/blue.png" class="navbar-brand-img" alt="...">
+        <a target="_blank" style="font-size: 25px;" class="text-blue navbar-brand pt-0" href="/home">
+            Learncode
         </a>
         <!-- User -->
         <ul class="nav align-items-center d-md-none">
@@ -85,94 +83,84 @@
                         <i class="ni ni-tv-2 text-primary"></i> {{ __('Dashboard') }}
                     </a>
                 </li>
- @if(auth()->user()->IsAdmin())
-   <li class="nav-item">
-     <a class="nav-link collapsed" href="#admin" data-toggle="collapse" role="button" aria-expanded="true" aria-controls="admin">
-         <i class="fas fa-user-secret" style="color: #f4645f;"></i>
-         <span class="nav-link-text" style="color: #f4645f;">{{ __('Admin') }}</span>
-    </a>
-      <div class="collapse" id="admin">
-        <ul class="nav nav-sm flex-column">
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.create') }}">{{ __('New Admin') }}</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('admin.index') }}">{{ __('Admin Management') }}</a>
-            </li>
-        </ul>
-      </div>
-    </li>
-<li class="nav-item">
-    <a class="nav-link collapsed" href="#user" data-toggle="collapse" role="button" aria-expanded="true" aria-controls="user">
-        <i class="fas fa-users" style="color: #5ff470;"></i>
-        <span class="nav-link-text">{{ __('Users') }}</span>
-    </a>
-    <div class="collapse" id="user">
-        <ul class="nav nav-sm flex-column">
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('users.create') }}">{{ __('New User') }}</a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="{{ route('users.index') }}">{{ __('User Management') }}</a>
-            </li>
-        </ul>
-    </div>
-</li>
- @endif
+                   @if(auth()->user()->IsAdmin())
+                   <li class="nav-item">
+                    <a class="nav-link active" href="#admin" data-toggle="collapse" role="button" aria-expanded="true" aria-controls="navbar-examples">
+                        <i class="fas fa-user-secret" style="color: #f4645f;"></i>
+                        <span class="nav-link-text" style="color: #f4645f;">{{ __('Admin') }}</span>
+                    </a>
+
+                    <div class="collapse show" id="admin">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.create') }}">
+                                    {{ __('New Admin') }}
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('admin.index') }}">
+                                    {{ __('Admin Management') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                </li>
+                @endif
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-planet text-blue"></i> {{ __('Courses') }}
+                    <a class="nav-link" href="#user" data-toggle="collapse" role="button" aria-expanded="true" aria-controls="navbar-examples">
+                        <i class="fas fa-users" style="color: #f4645f;"></i>
+                        <span class="nav-link-text">{{ __('Users') }}</span>
+                    </a>
+
+                    <div class="collapse" id="user">
+                        <ul class="nav nav-sm flex-column">
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('users.create') }}">
+                                    {{ __('New User') }}
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ route('users.index') }}">
+                                    {{ __('User Management') }}
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('tracks.index') }}">
+                        <i class="far fa-chart-bar text-blue"></i> {{ __('Tracks') }}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('courses.index') }}">
+                        <i class="fas fa-chalkboard-teacher text-blue"></i> {{ __('Courses') }}
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ route('videos.index') }}">
+                        <i class="fab fa-youtube text-blue"></i> {{ __('Videos') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-pin-3 text-orange"></i> {{ __('Videos') }}
+                    <a class="nav-link" href="{{ route('quizzes.index') }}">
+                        <i class="far fa-edit text-blue"></i> {{ __('Quizzes') }}
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-pin-3 text-orange"></i> {{ __('Quizzes') }}
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-pin-3 text-orange"></i> {{ __('Questions') }}
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-key-25 text-info"></i> {{ __('Login') }}
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">
-                        <i class="ni ni-circle-08 text-pink"></i> {{ __('Register') }}
+                    <a class="nav-link" href="{{ route('questions.index') }}">
+                        <i class="far fa-question-circle text-blue"></i> {{ __('Questions') }}
                     </a>
                 </li>
             </ul>
             <!-- Divider -->
             <hr class="my-3">
-            <!-- Heading -->
-            <!-- <h6 class="navbar-heading text-muted">Documentation</h6> -->
-            <!-- Navigation -->
-            <!-- <ul class="navbar-nav mb-md-3">
-                <li class="nav-item">
-                    <a class="nav-link" href="https://demos.creative-tim.com/argon-dashboard/docs/getting-started/overview.html">
-                        <i class="ni ni-spaceship"></i> Getting started
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="https://demos.creative-tim.com/argon-dashboard/docs/foundation/colors.html">
-                        <i class="ni ni-palette"></i> Foundation
-                    </a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="https://demos.creative-tim.com/argon-dashboard/docs/components/alerts.html">
-                        <i class="ni ni-ui-04"></i> Components
-                    </a>
-                </li>
-            </ul> -->
+            
         </div>
     </div>
 </nav>

@@ -11,10 +11,12 @@ class Quesions extends Model
 
     protected $fillable=
     [
-        'title',
-        'answers',
-        'right_answers',
-        'score'
+       'title',
+    	'answers',
+    	'right_answer',
+    	'score',
+    	'quiz_id',
+        'type'
     ];
       public function quiz()
     {

@@ -31,7 +31,7 @@ class DatabaseSeeder extends Seeder
         ]);*/
 
         $users= User::factory(10)->create();
-        $tracks=Track::factory(10)->create();
+       /* $tracks=Track::factory(10)->create();
 
         foreach($users as $us)
         {
@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
               
             $us->tracks()->sync($track_id);
 
-        }
+        }*/
 
         
          $Course= Course::factory(10)->create();
@@ -57,7 +57,7 @@ class DatabaseSeeder extends Seeder
 
         }
 
-        $Quizz=Quizz::factory(10)->create();
+      /*  $Quizz=Quizz::factory(10)->create();
         
         foreach($users as $us)
         {
@@ -69,7 +69,7 @@ class DatabaseSeeder extends Seeder
               
             $us->Quizzs()->sync($Quizz_id);
 
-        }
+        }*/
         // Photo::factory(10)->create();
         //Quesions::factory(10)->create();
         // Video::factory(10)->create();

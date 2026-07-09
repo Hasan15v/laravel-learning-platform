@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\App;
 
 class Course extends Model
 {
@@ -11,10 +12,20 @@ class Course extends Model
     protected $fillable=[
         'title',
         'status',
-        'link'
+        'link',
+        'description',
+        'track_id',
+        'slug'
     ];
-
-    public function Photo()
+ 
+    protected static function boot()
+    {
+        parent::boot();
+       static::creating(function ($course) {
+        $course->slug = strtolower(str_replace(' ', '-', $course->title));
+      });
+    }
+    public function photo()
     {
         return $this->morphOne('App\Models\Photo','photoable');
     }

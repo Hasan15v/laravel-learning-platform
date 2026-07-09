@@ -13,7 +13,7 @@
                                 <h3 class="mb-0">{{ __('Admins') }}</h3>
                             </div>
                             <div class="col-4 text-right">
-                                <a href="{{ route('admin.create') }}" class="btn btn-sm btn-primary">{{ __('Add admin') }}</a>
+                                <a href="{{ route('courses.create') }}" class="btn btn-sm btn-primary">{{ __('Add admin') }}</a>
                             </div>
                         </div>
                     </div>

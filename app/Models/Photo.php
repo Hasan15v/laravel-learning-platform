@@ -10,13 +10,13 @@ class Photo extends Model
     use HasFactory;
 
     protected $table='photoable';
-    protected $fillable=['filename'];
+    protected $fillable=['filename','photoable_id','photoable_type'];
 
 
 
     public function photoable()
     {
-        return $this->morphTo('App\Models\Photo');
+        return $this->morphTo();
     }
 
     public function users()

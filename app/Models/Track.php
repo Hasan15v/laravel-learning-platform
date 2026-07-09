@@ -3,7 +3,7 @@
 namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use App\Models\User;
 class Track extends Model
 {
       use HasFactory;
@@ -12,7 +12,7 @@ class Track extends Model
     protected $fillable=['name'];
      public function Users()
     {
-        return $this->belongsToMany('App\Models\User');
+        return $this->belongsToMany(User::class,'track_user','track_id','user_id');
     }
     public function Courses()
     {
